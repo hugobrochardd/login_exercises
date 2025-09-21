@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or "Login Demo" }}</title>
+    <style>
+      body{font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem;}
+      nav a{margin-right: 1rem;}
+      form{display: grid; gap: .6rem; max-width: 420px;}
+      input[type=text], input[type=password], input[type=email]{padding: .6rem; border: 1px solid #ddd; border-radius: 8px;}
+      button{padding: .6rem 1rem; border: 0; border-radius: 8px; cursor: pointer;}
+      .primary{background: #111; color: white;}
+      .card{padding: 1rem; border: 1px solid #eee; border-radius: 12px;}
+      .flash{background:#fffae5; border:1px solid #ffe08a; padding:.6rem .8rem; border-radius:8px; margin:.5rem 0;}
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="{{ url_for('home') }}">Accueil</a>
+      {% if user %}
+        <a href="{{ url_for('protected') }}">Zone protégée</a>
+        <a href="{{ url_for('logout') }}">Se déconnecter ({{ user['login'] }})</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Se connecter</a>
+        <a href="{{ url_for('register') }}">Créer un compte</a>
+      {% endif %}
+    </nav>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
